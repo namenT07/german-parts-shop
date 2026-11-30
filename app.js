@@ -659,16 +659,22 @@ function showToast(message, iconName = 'info') {
 /* ==========================================================================
    5. THEME
    ========================================================================== */
-// Light (flagship) theme is the default and only theme; kept for API compatibility
-// with HTML inline handlers. No dark-mode CSS is shipped.
 function initTheme() {
-    state.theme = 'light';
-    saveState();
+    document.documentElement.setAttribute('data-theme', state.theme);
+    updateThemeToggleIcons(state.theme);
 }
 function toggleTheme() {
-    showToast('Одна светлая тема', 'info');
+    state.theme = state.theme === 'light' ? 'dark' : 'light';
+    saveState();
+    initTheme();
+    showToast(`Переключено на ${state.theme === 'dark' ? 'тёмную' : 'светлую'} тему`, state.theme === 'dark' ? 'moon' : 'sun');
 }
-function updateThemeToggleIcons() {}
+function updateThemeToggleIcons(theme) {
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+        btn.innerHTML = renderIcon(theme === 'light' ? 'sun' : 'moon', 18);
+        btn.title = theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему';
+    });
+}
 
 /* ==========================================================================
    6. CART
